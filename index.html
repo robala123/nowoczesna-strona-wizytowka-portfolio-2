@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pl" data-kierunek="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michał Sobieraj · konferansjer, DJ i wodzirej z Torunia</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="styl.css">
+<script>document.documentElement.classList.add('js');setTimeout(()=>{if(!document.documentElement.dataset.gotowe)document.documentElement.classList.remove('js')},2500)</script>
+</head>
+<body>
+<div class="demo-baner" data-demo-baner>Przykładowy projekt · firma fikcyjna · dane przykładowe</div>
+
+<header class="kontener gora">
+<a class="marka" href="#">Michał Sobieraj<small>Estrada Sobieraj, Toruń</small></a>
+<nav aria-label="Sekcje"><ul class="menu"><li><a href="#muzyka">Muzyka</a></li><li><a href="#oferta">Oferta</a></li><li><a href="#termin">Termin i cena</a></li><li><a href="#ekran">Telewizja i teatr</a></li><li><a href="#zapytanie">Kontakt</a></li></ul></nav>
+<a class="btn btn-drugi" href="tel:+48512345678" aria-label="Zadzwoń: +48 512 345 678"><i class="ph ph-phone" aria-hidden="true"></i><span class="tel">+48 512 345 678</span></a>
+</header>
+
+<main>
+<section class="hero">
+<div class="kontener siatka-2">
+<div>
+<p class="eyebrow">Konferansjer, DJ, wodzirej i aktor z Torunia</p>
+<h1>Jeden artysta na cały wieczór: prowadzę, gram i rozkręcam parkiet <em>przez 8 godzin</em></h1>
+<p>Zaznacz swoją datę w kalendarzu, a od razu zobaczysz, czy jestem wolny i ile kosztuje wieczór netto i brutto.</p>
+<p><a class="btn btn-glowny" href="#termin"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Sprawdź swój termin</a> <a class="link-tekstowy" href="#muzyka">posłuchaj płyty</a></p>
+<p class="dane-produktu liczby">Wesela i gale od 2011 roku · po polsku i angielsku · nagłośnienie do 4 × 1000 W · od 1300 zł netto</p>
+</div>
+<figure class="hero-foto"><img src="https://images.unsplash.com/photo-1768508948462-58962b3ab650?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NjA5fDB8MXxzZWFyY2h8Mnx8ZXZlbnQlMjBob3N0JTIwbWljcm9waG9uZXxlbnwxfDB8fHwxNzk2MDg2OTY4fDA&ixlib=rb-4.1.0&q=80&w=1080" width="1080" height="936" alt="Konferansjer w błyszczącej marynarce mówi do mikrofonu" fetchpriority="high"></figure>
+</div>
+</section>
+
+<section class="sekcja" id="muzyka">
+<div class="kontener siatka-2">
+<div class="odslon">
+<h2>Album „Nad Wisłą o 4 rano” i piosenki, które gram po północy</h2>
+<p>Śpiewam od 2004 roku, przez 6 lat grałem na basie w zespole Podgórz Bluesband. W 2019 roku wydałem solowy album: 11 piosenek, 43 minuty, nagranych w starym spichrzu. Na weselach gram przeboje gości, a swoje piosenki zostawiam na koncerty.</p>
+<div class="plyta">
+<div class="plyta-nag">
+<button class="btn btn-glowny graj" id="graj" type="button" aria-label="Odtwórz"><i class="ph ph-play" aria-hidden="true"></i></button>
+<div class="plyta-tytul"><strong id="tytul"></strong><span class="mono" id="czas"></span></div>
+<button class="btn btn-drugi ikona" type="button" data-skok="-1" aria-label="Poprzedni utwór"><i class="ph ph-skip-back" aria-hidden="true"></i></button>
+<button class="btn btn-drugi ikona" type="button" data-skok="1" aria-label="Następny utwór"><i class="ph ph-skip-forward" aria-hidden="true"></i></button>
+</div>
+<div class="pasek"><span id="pasek"></span></div>
+<ol class="utwory" id="utwory"></ol>
+<p class="poza-pokazem"><strong>Poza pokazem:</strong> odtwarzacz liczy czas bez dźwięku. W WordPressie podepniemy pliki MP3 albo Spotify.</p>
+</div>
+</div>
+<div class="odslon kolumna-sticky">
+<h3>Teledyski</h3>
+<div class="klipy">
+<button class="klip" type="button" data-klip data-podpis="„Piernikowe miasto”, teledysk, 3:18, 2023"><span class="kadr"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NjA5fDB8MXxzZWFyY2h8MXx8ZGolMjBwZXJmb3JtYW5jZSUyMHN0YWdlfGVufDF8MHx8fDE3OTYwODY5Njd8MA&ixlib=rb-4.1.0&q=80&w=1080" width="1080" height="720" alt="Sylwetka DJ-a przy konsoli w czerwonym świetle" loading="lazy"><span class="czas-klipu"><i class="ph ph-play" aria-hidden="true"></i>3:18</span></span><strong>Piernikowe miasto</strong><span class="meta">2023 · nocą na Bulwarze Filadelfijskim</span></button>
+<button class="klip" type="button" data-klip data-podpis="„Ostatni autobus do Podgórza”, teledysk, 4:14, 2021"><span class="kadr"><img src="https://images.unsplash.com/photo-1496337589254-7e19d01cec44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NjA5fDB8MXxzZWFyY2h8NHx8ZGolMjBwZXJmb3JtYW5jZSUyMHN0YWdlfGVufDF8MHx8fDE3OTYwODY5Njd8MA&ixlib=rb-4.1.0&q=80&w=1080" width="1080" height="720" alt="DJ przy gramofonach" loading="lazy"><span class="czas-klipu"><i class="ph ph-play" aria-hidden="true"></i>4:14</span></span><strong>Ostatni autobus do Podgórza</strong><span class="meta">2021</span></button>
+<button class="klip" type="button" data-klip data-podpis="Próba dźwięku w spichrzu, na żywo, 12:40, 2024"><span class="kadr"><img src="https://images.unsplash.com/photo-1594623930572-300a3011d9ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NjA5fDB8MXxzZWFyY2h8M3x8ZGolMjBwZXJmb3JtYW5jZSUyMHN0YWdlfGVufDF8MHx8fDE3OTYwODY5Njd8MA&ixlib=rb-4.1.0&q=80&w=1080" width="1080" height="720" alt="Mikser audio z podświetlanymi pokrętłami" loading="lazy"><span class="czas-klipu"><i class="ph ph-play" aria-hidden="true"></i>12:40</span></span><strong>Próba dźwięku na żywo</strong><span class="meta">2024</span></button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sekcja sekcja-papier" id="oferta">
+<div class="kontener siatka-2">
+<div class="odslon">
+<h2>Wesele, gala albo jubileusz firmy poprowadzone przez jedną osobę</h2>
+<p>Każdą rolę można zamówić osobno. Cena obejmuje 6 godzin na sali, każda kolejna to 350 zł netto.</p>
+<ul class="role">
+<li><h3>Konferansjer</h3><span class="cena">od 1900 zł netto</span><p>Gale, konferencje i jubileusze. Scenariusz piszę z działem HR, zapowiadam gości i wręczam nagrody po polsku albo po angielsku.</p></li>
+<li><h3>DJ z nagłośnieniem</h3><span class="cena">od 2600 zł netto</span><p>Do 150 gości 2 kolumny po 1000 W, powyżej 4 kolumny i 2 subbasy. Playlistę ustalamy razem z listą utworów, których nie gram.</p></li>
+<li><h3>Wodzirej</h3><span class="cena">od 1300 zł netto</span><p>Zabawy dobrane do wieku gości i oczepiny bez zawstydzania kogokolwiek.</p></li>
+</ul>
+</div>
+<div class="odslon kolumna-sticky harmonogram">
+<h3>Wieczór weselny, godzina po godzinie</h3>
+<div class="krok"><span class="krok-nazwa">Chleb i sól<span class="krok-czas">17:00</span></span><div><h3>Witam parę w sali</h3><p>Rodzice, toast, obiad. Muzyka do 60 dB, żeby dało się rozmawiać.</p></div></div>
+<div class="krok"><span class="krok-nazwa">Pierwszy taniec<span class="krok-czas">18:30</span></span><div><h3>Ciężki dym i jedno światło</h3><p>3 minuty dla pary, potem pierwszy blok taneczny.</p></div></div>
+<div class="krok"><span class="krok-nazwa">Tort<span class="krok-czas">22:00</span></span><div><h3>Wjazd tortu</h3><p>15 minut przerwy dla fotografa.</p></div></div>
+<div class="krok"><span class="krok-nazwa">Oczepiny<span class="krok-czas">00:30</span></span><div><h3>40 minut zabaw</h3><p>Welon i mucha idą dalej. 6 zabaw wybieracie z listy 24.</p></div></div>
+<div class="krok"><span class="krok-nazwa">Ostatni kawałek<span class="krok-czas">04:00</span></span><div><h3>Koło na parkiecie</h3><p>Podziękowanie od pary i światła na salę.</p></div></div>
+</div>
+</div>
+<div class="kontener"><img class="zdjecie oferta-foto" src="https://images.unsplash.com/photo-1768508949670-283741e13a7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NjA5fDB8MXxzZWFyY2h8M3x8ZXZlbnQlMjBob3N0JTIwbWljcm9waG9uZXxlbnwxfDB8fHwxNzk2MDg2OTY4fDA&ixlib=rb-4.1.0&q=80&w=1080" width="1080" height="845" alt="Michał Sobieraj w cekinowej marynarce czyta scenariusz wieczoru" loading="lazy"></div>
+</section>
+
+<section class="sekcja" id="termin">
+<div class="kontener">
+<h2>Sprawdź, czy Wasza data jest wolna, i policz honorarium za wieczór</h2>
+<p>Kalendarz pokazuje mój grafik na 2027 rok. Zaznacz dzień, role i liczbę gości, a kosztorys przeliczy się od razu.</p>
+</div>
+<div class="kontener siatka-2">
+<form id="kosztorys" aria-label="Kosztorys wieczoru" novalidate>
+<div class="przyklady">Przykłady:
+<button class="btn btn-drugi" type="button" data-przyklad="0">Wesele w Ciechocinku, 120 gości</button>
+<button class="btn btn-drugi" type="button" data-przyklad="1">Jubileusz firmy, 300 osób</button>
+<button class="btn btn-drugi" type="button" data-przyklad="2">Gala w Gdańsku</button>
+</div>
+<fieldset class="opcje">
+<legend>Data wydarzenia</legend>
+<div class="kal-nag">
+<button class="btn btn-drugi ikona" type="button" id="kal-wstecz" aria-label="Poprzedni miesiąc"><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+<strong id="kal-miesiac" aria-live="polite"></strong>
+<button class="btn btn-drugi ikona" type="button" id="kal-dalej" aria-label="Następny miesiąc"><i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+</div>
+<div class="kal" id="kal"></div>
+<ul class="legenda"><li><span class="znak"></span>wolny</li><li><span class="znak wst"></span>czeka na zadatek</li><li><span class="znak zaj"></span>zajęty</li><li>Sobota pełna stawka, piątek i niedziela −10%, pn–czw −20%</li></ul>
+</fieldset>
+<fieldset class="opcje">
+<legend>Rodzaj wydarzenia</legend>
+<label class="opcja"><input type="radio" name="rodzaj" value="0" checked><span class="opcja-tytul">Wesele</span><span class="opcja-meta">2 spotkania z parą przed ślubem</span><span class="opcja-roznica">w cenie</span></label>
+<label class="opcja"><input type="radio" name="rodzaj" value="400"><span class="opcja-tytul">Impreza firmowa</span><span class="opcja-meta">Brief z działem HR i próba techniczna</span><span class="opcja-roznica">+400 zł</span></label>
+<label class="opcja"><input type="radio" name="rodzaj" value="700"><span class="opcja-tytul">Gala lub konferencja</span><span class="opcja-meta">Prowadzenie po polsku i angielsku</span><span class="opcja-roznica">+700 zł</span></label>
+</fieldset>
+<fieldset class="opcje">
+<legend>Kogo potrzebujecie</legend>
+<label class="opcja"><input type="checkbox" name="rola" value="1900" data-id="konf" checked><span class="opcja-tytul">Konferansjer</span><span class="opcja-meta">Scenariusz i zapowiedzi, 6 h</span><span class="opcja-roznica">+1900 zł</span></label>
+<label class="opcja"><input type="checkbox" name="rola" value="2600" data-id="dj" checked><span class="opcja-tytul">DJ z nagłośnieniem</span><span class="opcja-meta">Sprzęt, światło i playlista, 6 h</span><span class="opcja-roznica">+2600 zł</span></label>
+<label class="opcja"><input type="checkbox" name="rola" value="1300" data-id="wodz" checked><span class="opcja-tytul">Wodzirej</span><span class="opcja-meta">Zabawy i oczepiny. Trzy role razem −10%</span><span class="opcja-roznica">+1300 zł</span></label>
+<p class="blad" id="blad-role" role="alert"></p>
+</fieldset>
+<fieldset class="opcje opcje-2">
+<legend>Efekty</legend>
+<label class="opcja"><input type="checkbox" name="efekt" value="450" data-id="dym" checked><span class="opcja-tytul">Ciężki dym</span><span class="opcja-meta">Do pierwszego tańca, 3 min</span><span class="opcja-roznica">+450 zł</span></label>
+<label class="opcja"><input type="checkbox" name="efekt" value="500" data-id="swiatlo"><span class="opcja-tytul">Światło na ścianach</span><span class="opcja-meta">8 reflektorów LED</span><span class="opcja-roznica">+500 zł</span></label>
+</fieldset>
+<div class="pola">
+<div class="pole"><label for="godziny">Czas grania (h)</label><input id="godziny" inputmode="decimal" autocomplete="off" value="8" aria-describedby="b-godziny"><p class="blad" id="b-godziny" role="alert"></p></div>
+<div class="pole"><label for="goscie">Liczba gości</label><input id="goscie" inputmode="numeric" autocomplete="off" value="120" aria-describedby="b-goscie"><p class="blad" id="b-goscie" role="alert"></p></div>
+<div class="pole"><label for="km">Od Torunia (km)</label><input id="km" inputmode="numeric" autocomplete="off" value="30" aria-describedby="b-km"><p class="blad" id="b-km" role="alert"></p></div>
+</div>
+</form>
+<aside class="kolumna-sticky">
+<section class="panel-na-zywo" aria-label="Kosztorys wieczoru">
+<h2>Kosztorys wieczoru</h2>
+<div class="stan"><i class="ph ph-check-circle" id="stan-ikona" aria-hidden="true"></i><div><p id="stan-tekst" aria-live="polite"></p><button class="btn btn-drugi" id="stan-alt" type="button" hidden></button></div></div>
+<dl class="podsumowanie liczby" id="kwoty">
+<div class="pozycja"><dt>Role, 6 h w cenie</dt><dd></dd></div>
+<div class="pozycja"><dt>Trzy role razem, −10%</dt><dd></dd></div>
+<div class="pozycja"><dt>Rodzaj i nadgodziny</dt><dd></dd></div>
+<div class="pozycja"><dt>Nagłośnienie i efekty</dt><dd></dd></div>
+<div class="pozycja"><dt id="dzien-opis">Dzień tygodnia</dt><dd></dd></div>
+<div class="pozycja"><dt>Dojazd i nocleg</dt><dd></dd></div>
+<div class="pozycja"><dt>Razem netto</dt><dd></dd></div>
+<div class="pozycja"><dt>VAT 23%</dt><dd></dd></div>
+<div class="pozycja pozycja-razem"><dt>Razem brutto</dt><dd></dd></div>
+</dl>
+<p class="skutek liczby" id="skutek"></p>
+<p class="skutek liczby" id="zadatek"></p>
+<div class="akcje">
+<button class="btn btn-glowny" type="button" data-zapytaj><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>Zapytaj o ten termin</button>
+<button class="btn btn-drugi" type="button" id="kopiuj"><i class="ph ph-copy" aria-hidden="true"></i>Kopiuj wycenę</button>
+</div>
+<p class="info" id="info" aria-live="polite"></p>
+</section>
+</aside>
+</div>
+</section>
+
+<section class="sekcja sekcja-papier" id="scenariusz">
+<div class="kontener">
+<div class="odslon scenariusz-wstep">
+<h2>Dwie pary, jedna sobota 12 czerwca</h2>
+<p>W sezonie o tę samą sobotę pyta zwykle od 3 do 5 par. Zobacz, kto dostaje termin, ile trwa wstępna rezerwacja i co się dzieje, gdy zadatek nie wpłynie w 48 h.</p>
+<p class="dane-produktu">Wstępna rezerwacja 48 h · zadatek 30% brutto · lista rezerwowa według kolejności zapytań</p>
+</div>
+<div class="scenariusz odslon">
+<p class="zegar" id="zegar" aria-label="Czas w symulacji"></p>
+<button class="btn btn-glowny" type="button" data-scenariusz>Dwie pary pytają o 12 czerwca</button>
+<div class="scenariusz-czas">
+<button class="btn btn-drugi" type="button" data-czas="15">+15 min</button>
+<button class="btn btn-drugi" type="button" data-czas="1440">+1 dzień</button>
+<button class="btn btn-drugi" type="button" id="wplata">Karolina wpłaca zadatek</button>
+</div>
+<ul class="scenariusz-wynik" data-scenariusz-wynik aria-live="polite"><li>10:00 Karolina pyta o sobotę 12 czerwca 2027. Termin jest wolny, więc dostaje wstępną rezerwację na 48 h.</li></ul>
+<p class="poza-pokazem"><strong>Poza pokazem:</strong> rezerwacje, SMS-y i wpłaty są symulowane. Nikt nie dostaje wiadomości.</p>
+</div>
+</div>
+</section>
+
+<section class="sekcja" id="ekran">
+<div class="kontener siatka-2">
+<div class="odslon">
+<h2>Przed kamerą i na scenie teatru</h2>
+<p>Aktorstwa uczyłem się w studiu przy Teatrze Przy Rynku w Grudziądzu. Od 2018 roku gram w serialach regionalnych i prowadzę program poranny.</p>
+<ol class="filmo">
+<li><span class="mono">2024</span><div><strong>„Komisariat Podgórz”</strong><span>Serial, Kanał Nadwiślański, 9 odcinków. Aspirant Kalinowski.</span></div></li>
+<li><span class="mono">2022</span><div><strong>„Śniadanie z Kujaw”</strong><span>Prowadzący program poranny, 64 wydania na żywo.</span></div></li>
+<li><span class="mono">2021</span><div><strong>„Wesele u Majewskich”</strong><span>Teatr Przy Rynku, 38 spektakli. Wodzirej Zenek.</span></div></li>
+<li><span class="mono">2019</span><div><strong>„Zakochani w Toruniu”</strong><span>Film krótkometrażowy, 18 min. Kelner Piotr.</span></div></li>
+</ol>
+</div>
+<div class="kadry odslon">
+<button class="kadr" type="button" data-podpis="Kadr z planu serialu „Komisariat Podgórz”, 2024"><img src="https://images.unsplash.com/photo-1768508949670-283741e13a7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NjA5fDB8MXxzZWFyY2h8M3x8ZXZlbnQlMjBob3N0JTIwbWljcm9waG9uZXxlbnwxfDB8fHwxNzk2MDg2OTY4fDA&ixlib=rb-4.1.0&q=80&w=1080" width="1080" height="845" alt="Aktor w błyszczącej marynarce z kartką tekstu" loading="lazy"></button>
+<button class="kadr" type="button" data-podpis="Scena Teatru Przy Rynku przed spektaklem „Wesele u Majewskich”"><img src="https://images.unsplash.com/photo-1576514129883-2f1d47a65da6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NjA5fDB8MXxzZWFyY2h8Mnx8ZGolMjBwZXJmb3JtYW5jZSUyMHN0YWdlfGVufDF8MHx8fDE3OTYwODY5Njd8MA&ixlib=rb-4.1.0&q=80&w=1080" width="1080" height="810" alt="Pusta scena w świetle reflektorów" loading="lazy"></button>
+<button class="kadr" type="button" data-podpis="Finał festiwalu Piernikowe Lato, 2025"><img src="https://images.unsplash.com/photo-1473652502225-6b6af0664e32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTQ5NjA5fDB8MXxzZWFyY2h8MXx8d2VkZGluZyUyMHBhcnR5JTIwbGlnaHRzfGVufDF8MHx8fDE3OTYwODY5Njl8MA&ixlib=rb-4.1.0&q=80&w=1080" width="1080" height="720" alt="Publiczność pod sceną nocą" loading="lazy"></button>
+<p class="meta">Kliknij kadr, aby go powiększyć. Strzałki przełączają zdjęcia.</p>
+</div>
+</div>
+</section>
+
+<section class="sekcja sekcja-papier" id="gdzie">
+<div class="kontener siatka-2">
+<div class="odslon">
+<h2>Gdzie mnie usłyszysz i zobaczysz</h2>
+<ul class="marki">
+<li>Radio Nadwiślańskie<small>98,6 FM, soboty 10:00</small></li>
+<li class="m2">Kanał Nadwiślański<small>serial i poranek</small></li>
+<li class="m3">Teatr Przy Rynku<small>Grudziądz</small></li>
+<li class="m2">Dwór pod Lipami<small>Ciechocinek</small></li>
+<li>Spichrz nad Brdą<small>Bydgoszcz</small></li>
+<li class="m3">Piernikowe Lato<small>festiwal, Toruń</small></li>
+</ul>
+<p class="meta">Nazwy są przykładowe. W wersji docelowej wstawimy logotypy od stacji i organizatorów.</p>
+</div>
+<div class="odslon kolumna-sticky">
+<h3>Najbliższe występy</h3>
+<ol class="filmo">
+<li><span class="mono">18.12</span><div><strong>Gala Sportowców Powiatu</strong><span>Konferansjer · Toruń, 19:00</span></div></li>
+<li><span class="mono">31.12</span><div><strong>Sylwester w Dworze pod Lipami</strong><span>DJ, 6 godzin · Ciechocinek</span></div></li>
+<li><span class="mono">14.02</span><div><strong>Koncert „Nad Wisłą o 4 rano”</strong><span>Spichrz nad Brdą, Bydgoszcz · bilety 59 zł</span></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="sekcja" id="zapytanie">
+<div class="kontener siatka-2">
+<form class="formularz odslon" id="formularz" novalidate>
+<h2>Zapytaj o termin, odpowiem w ciągu 24 h</h2>
+<div class="pola">
+<div class="pole"><label for="f-imie">Imię</label><input id="f-imie" autocomplete="given-name" aria-describedby="b-imie"><p class="blad" id="b-imie" role="alert"></p></div>
+<div class="pole"><label for="f-kontakt">Telefon lub e-mail</label><input id="f-kontakt" autocomplete="tel" aria-describedby="b-kontakt"><p class="blad" id="b-kontakt" role="alert"></p></div>
+</div>
+<div class="pola">
+<div class="pole"><label for="f-data">Data (dd.mm.rrrr)</label><input id="f-data" inputmode="numeric" placeholder="12.06.2027" aria-describedby="b-data"><p class="blad" id="b-data" role="alert"></p></div>
+<div class="pole"><label for="f-goscie">Liczba gości</label><input id="f-goscie" inputmode="numeric" aria-describedby="b-goscie"><p class="blad" id="b-goscie" role="alert"></p></div>
+<div class="pole"><label for="f-miejsce">Miejscowość</label><input id="f-miejsce" aria-describedby="b-miejsce"><p class="blad" id="b-miejsce" role="alert"></p></div>
+</div>
+<div class="pole"><label for="f-wiad">Kilka słów o wieczorze</label><textarea id="f-wiad" aria-describedby="b-wiad"></textarea><p class="blad" id="b-wiad" role="alert"></p></div>
+<button class="btn btn-glowny" type="submit"><i class="ph ph-calendar-check" aria-hidden="true"></i>Zarezerwuj termin wstępnie</button>
+<ul class="scenariusz-wynik" id="potwierdzenie" aria-live="polite"></ul>
+<p class="poza-pokazem"><strong>Poza pokazem:</strong> formularz niczego nie wysyła. Dane zostają w tej karcie przeglądarki.</p>
+</form>
+<div class="odslon">
+<p><a class="telefon" href="tel:+48512345678">+48 512 345 678</a></p>
+<p>Odbieram od poniedziałku do czwartku, 10:00–18:00. W weekendy gram, więc oddzwaniam w poniedziałek.</p>
+<ul class="social">
+<li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i>Instagram</a></li>
+<li><a href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="ph ph-facebook-logo" aria-hidden="true"></i>Facebook</a></li>
+<li><a href="https://www.youtube.com/" target="_blank" rel="noopener"><i class="ph ph-youtube-logo" aria-hidden="true"></i>YouTube</a></li>
+<li><a href="https://open.spotify.com/" target="_blank" rel="noopener"><i class="ph ph-spotify-logo" aria-hidden="true"></i>Spotify</a></li>
+</ul>
+<h3>O co pytają pary przed podpisaniem umowy</h3>
+<div class="faq">
+<details><summary>Ile prądu potrzebuje sprzęt?</summary><p>2 gniazda 230 V, 16 A, najdalej 10 m od parkietu. Przyjeżdżam 2 h przed startem na próbę dźwięku.</p></details>
+<details><summary>Co, jeśli zachoruję?</summary><p>Mam umowę zastępstwa z 2 konferansjerami z Bydgoszczy. Dostają scenariusz i playlistę 24 h wcześniej.</p></details>
+</div>
+<figure class="opinia"><span class="opinia-znacznik">Przykładowa opinia</span><p>„Oczepiny trwały 40 minut i nikt nie uciekł do szatni. Babcia tańczyła do 3 w nocy.”</p><footer>Pani Agnieszka, wesele w Chełmży, sierpień 2026</footer></figure>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="stopka">
+<div class="kontener">
+<p>Demo, dane przykładowe. Michał Sobieraj, Estrada Sobieraj oraz nazwy stacji, teatrów i sal są fikcyjne. Grafik, ceny i opinia służą tylko do pokazu.</p>
+<p>Zdjęcia z <a href="https://unsplash.com/?utm_source=lowca_zlecen&utm_medium=referral">Unsplash</a>: <a href="https://unsplash.com/@marcelalaskoski?utm_source=lowca_zlecen&utm_medium=referral">Marcela Laskoski</a>, <a href="https://unsplash.com/@elijahekdahl?utm_source=lowca_zlecen&utm_medium=referral">Elijah Ekdahl</a>, <a href="https://unsplash.com/@5tep5?utm_source=lowca_zlecen&utm_medium=referral">Aleksandr Popov</a>, <a href="https://unsplash.com/@omgitsmattyvee?utm_source=lowca_zlecen&utm_medium=referral">Matty Adame</a>, <a href="https://unsplash.com/@filipgrobgaard?utm_source=lowca_zlecen&utm_medium=referral">Filip Rankovic Grobgaard</a>, <a href="https://unsplash.com/@elisabetha?utm_source=lowca_zlecen&utm_medium=referral">Elisabeth Arnold</a>.</p>
+</div>
+</footer>
+
+<div class="suma-telefon" aria-live="polite"><span>Brutto <strong id="suma-tel">0 zł</strong></span><button class="btn btn-glowny" type="button" data-zapytaj>Zapytaj o termin</button></div>
+
+<dialog class="okno" id="okno" aria-label="Podgląd">
+<img id="okno-img" alt="">
+<div class="okno-dol">
+<div><p id="okno-podpis"></p><p class="poza-pokazem" id="okno-uwaga"><strong>Poza pokazem:</strong> w WordPressie tu odtworzy się teledysk z YouTube.</p></div>
+<div class="akcje">
+<button class="btn btn-drugi ikona" type="button" data-okno="-1" aria-label="Poprzednie"><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+<button class="btn btn-drugi ikona" type="button" data-okno="1" aria-label="Następne"><i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+<button class="btn btn-glowny" type="button" id="okno-x"><i class="ph ph-x" aria-hidden="true"></i>Zamknij</button>
+</div>
+</div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

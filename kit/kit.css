@@ -1,0 +1,203 @@
+/* Starter kit of the demo builder (quick 261130-uwp item 2). The bot copies this folder into every new demo as kit/.
+   From index.html: <link rel="stylesheet" href="kit/kit.css">; pick a direction with <html data-kierunek="ogrod">
+   and paste that direction's Google Fonts <link> (the URL sits in the comment above each direction block below).
+   Never edit kit files: override tokens in your own CSS (at most the accent and 2-4 domain-named variables).
+   Contents: 1 tokens, 2 base, 3 layout, 4 components (copy the markup from kit/wzor.html), 5 seven directions. */
+
+/* 1. Tokens that do not depend on the direction */
+:root {
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --container: 1260px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--brand) var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.6 var(--font-body); overflow-wrap: break-word;
+}
+h1, h2, h3 { margin: 0 0 var(--s4); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); text-wrap: balance; }
+h1 { font-size: clamp(36px, 4.7vw, 66px); line-height: 1.02; }
+h1 em { font-style: normal; color: var(--brand); } /* wyroznienie kolorem, nie cala druga linia kursywa (znak AI) */
+h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.1; }
+h3 { font-size: 20px; line-height: 1.25; }
+p { margin: 0 0 var(--s4); max-width: 68ch; text-wrap: pretty; }
+a { color: var(--brand); text-underline-offset: 3px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.liczby, .cena { font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* 3. Layout */
+.kontener { width: min(100% - 2 * var(--s5), var(--container)); margin-inline: auto; }
+.sekcja { padding-block: var(--s8); }
+.siatka-2 { display: grid; gap: var(--s6); grid-template-columns: 1fr; }
+@media (min-width: 960px) { .siatka-2 { grid-template-columns: 1.15fr .85fr; align-items: start; } }
+.kolumna-sticky { position: sticky; top: 24px; }
+@media (max-width: 959px) { .kolumna-sticky { position: static; } }
+
+/* 4. Components */
+/* KOMPONENT: demo-baner */
+.demo-baner { background: var(--dark); color: var(--on-dark); font-size: 14px; text-align: center; padding: var(--s2) var(--s4); }
+.eyebrow { margin: 0 0 var(--s3); font-size: 15px; font-weight: 600; color: var(--brand); } /* zwykle litery: wersaliki nad kazdym naglowkiem to znak AI */
+.dane-produktu { margin: var(--s5) 0; padding-top: var(--s3); border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+.link-tekstowy { margin-left: var(--s3); color: var(--ink); text-underline-offset: 3px; }
+/* KOMPONENT: liczby-rzad */
+.liczby-rzad { display: grid; gap: var(--s5); grid-template-columns: repeat(3, 1fr); margin: var(--s6) 0; padding: 0; list-style: none; }
+.liczby-rzad li { border-top: 1px solid var(--line); padding-top: var(--s3); }
+.liczby-rzad strong { display: block; font: var(--display-weight) clamp(28px, 3.4vw, 44px)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.liczby-rzad span { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 559px) { .liczby-rzad { grid-template-columns: 1fr; gap: var(--s4); } }
+/* KOMPONENT: krok */
+.krok { display: grid; grid-template-columns: auto 1fr; gap: var(--s4); padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.krok-nr, .krok-nazwa { min-width: 7ch; font: 600 15px/1.7 var(--font-display); color: var(--brand); } /* nazwa czynnosci z branzy, nie 01/02 */
+.krok h3 { margin-bottom: var(--s1); }
+.krok p { margin: 0; color: var(--ink-2); }
+/* KOMPONENT: opcja (kafel wyboru: radio albo checkbox) */
+.opcje { display: grid; gap: var(--s3); border: 0; margin: 0 0 var(--s5); padding: 0; }
+.opcje legend { font-weight: 700; margin-bottom: var(--s3); padding: 0; }
+.opcja { position: relative; display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); align-items: center; min-height: 64px; padding: var(--s3) var(--s4);
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+.opcja:hover { border-color: var(--brand); }
+.opcja input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; appearance: none; }
+.opcja-tytul { font-weight: 700; }
+.opcja-meta { grid-column: 1; font-size: 14px; color: var(--ink-2); }
+.opcja-roznica { grid-column: 2; grid-row: 1 / span 2; font: 500 14px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-2); text-align: right; }
+.opcja:has(input:checked) { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); background: var(--bg); }
+.opcja:has(input:checked) .opcja-roznica { color: var(--brand); }
+.opcja:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* KOMPONENT: panel-na-zywo */
+.panel-na-zywo { background: var(--dark); color: var(--on-dark); border-radius: var(--r-lg); padding: var(--s5); box-shadow: var(--shadow); }
+.panel-na-zywo h2, .panel-na-zywo h3 { color: var(--on-dark); }
+.etykieta-mono { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s4); font: 500 12px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.kropka-na-zywo { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+/* KOMPONENT: podsumowanie */
+.podsumowanie { margin: 0; }
+.pozycja { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.pozycja dt, .pozycja dd { margin: 0; }
+.pozycja dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pozycja-razem { border-bottom: 0; padding-top: var(--s4); font-weight: 700; font-size: 20px; }
+/* KOMPONENT: suma-telefon (przyklejony pasek na telefonie) */
+.suma-telefon { display: none; }
+@media (max-width: 759px) {
+  .suma-telefon { position: fixed; inset: auto 0 0 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+    padding: var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom)); background: var(--dark); color: var(--on-dark); font-variant-numeric: tabular-nums; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+/* KOMPONENT: scenariusz (przycisk, wynik, zegar) */
+.scenariusz { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s5); box-shadow: var(--shadow); }
+.zegar { font: 500 28px var(--font-mono); font-variant-numeric: tabular-nums; margin: 0 0 var(--s3); }
+.scenariusz-czas { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
+.scenariusz-wynik { margin: var(--s4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s2); }
+.scenariusz-wynik li { padding: var(--s2) var(--s3); border-radius: var(--r); background: var(--bg); }
+.poza-pokazem { margin-top: var(--s4); font-size: 14px; color: var(--ink-2); }
+.poza-pokazem strong { color: var(--ink); }
+/* KOMPONENT: faq */
+.faq details { border-top: 1px solid var(--line); padding: var(--s3) 0; }
+.faq summary { cursor: pointer; font-weight: 700; list-style: none; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 500 22px var(--font-mono); color: var(--brand); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin: var(--s2) 0 0; color: var(--ink-2); }
+/* KOMPONENT: stopka */
+.stopka { border-top: 1px solid var(--line); padding-block: var(--s6); font-size: 14px; color: var(--ink-2); }
+.stopka p { margin: 0 0 var(--s2); max-width: none; }
+/* KOMPONENT: ramka-zdjecie (gdy nie ma zdjecia: uczciwa rama zamiast rysunku) */
+.ramka-zdjecie { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: var(--s5); text-align: center; border: 1px dashed var(--ink-2); border-radius: var(--r);
+  background: color-mix(in srgb, var(--line) 35%, var(--paper)); color: var(--ink-2); font-size: 14px; }
+.zdjecie { display: block; width: 100%; height: auto; border-radius: var(--r); }
+/* KOMPONENT: opinia (tylko pod banerem, zawsze z oznaczeniem) */
+.opinia { margin: 0; padding: var(--s4); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); }
+.opinia p { margin-bottom: var(--s2); }
+.opinia footer { font-size: 14px; color: var(--ink-2); }
+.opinia-znacznik { display: inline-block; margin-bottom: var(--s2); padding: 2px var(--s2); border: 1px solid var(--ink-2); border-radius: 999px; font: 500 12px var(--font-mono); color: var(--ink-2); }
+/* KOMPONENT: formularz */
+.pole { display: grid; gap: var(--s1); margin-bottom: var(--s4); }
+.pole label { font-weight: 700; font-size: 15px; }
+.pole input:not([type=checkbox]):not([type=radio]):not([type=range]), .pole select, .pole textarea {
+  min-height: 44px; width: 100%; padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--ink-2); border-radius: var(--r); appearance: none; }
+.pole select { padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; }
+.pole textarea { min-height: 96px; resize: vertical; }
+.pole [aria-invalid="true"] { border-color: #b3261e; }
+.blad { min-height: 1.4em; margin: 0; font-size: 14px; color: #b3261e; }
+input[type=checkbox], input[type=radio] { appearance: none; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--ink-2); background: var(--paper); display: inline-grid; place-content: center; }
+input[type=checkbox] { border-radius: 5px; }
+input[type=radio] { border-radius: 50%; }
+input[type=checkbox]:checked, input[type=radio]:checked { background: var(--brand); border-color: var(--brand); }
+input[type=checkbox]:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+input[type=radio]:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--paper); }
+.opcja input[type=checkbox], .opcja input[type=radio] { opacity: 0; }
+input[type=range] { appearance: none; width: 100%; height: 28px; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--brand); border: 3px solid var(--paper); box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--brand); border: 3px solid var(--paper); }
+/* KOMPONENT: przyciski */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 44px; padding: var(--s2) var(--s5); border: 1px solid transparent; border-radius: var(--r);
+  font-weight: 700; text-decoration: none; transition: transform .2s var(--ease), opacity .2s var(--ease); }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-glowny { background: var(--accent); color: var(--on-accent); }
+.btn-drugi { background: transparent; color: var(--ink); border-color: var(--ink-2); }
+.btn:hover:not(:disabled) { opacity: .88; }
+/* KOMPONENT: etykieta-3d (pigulka HTML nad sceną three.js) */
+.scena-3d { position: relative; min-height: 360px; border-radius: var(--r-lg); overflow: hidden; background: var(--line); }
+.scena-3d[data-ladowanie]::after { content: "Ładowanie widoku 3D…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+.etykieta-3d { position: absolute; transform: translate(-50%, -50%); padding: 2px var(--s2); border-radius: 999px; background: var(--paper); color: var(--ink); font: 500 12px var(--font-mono); white-space: nowrap; box-shadow: var(--shadow); pointer-events: none; }
+
+/* 5. Seven directions. Every block defines the full token contract. */
+/* ogrod: forest and wood, warm paper, a serif with an italic line. Fits garden, carpentry, building, food.
+   https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Manrope:wght@400..800&display=swap */
+:root, [data-kierunek="ogrod"] {
+  --bg: #f4efe5; --paper: #fffdf7; --ink: #1e281f; --ink-2: #4a5a4c; --line: #ddd5c3; --brand: #3a6a44; --accent: #e5ad3f; --on-accent: #1e281f; --dark: #22402a; --on-dark: #f4efe5;
+  --font-display: "Fraunces", ui-serif, Georgia, serif; --font-body: "Manrope", system-ui, sans-serif; --font-mono: ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --display-weight: 600; --display-tracking: -.025em; --r: 16px; --r-lg: 22px; --shadow: 0 14px 40px rgba(34, 52, 32, .12);
+  --drewno: #b07a47; --lisc: #8cb357;
+}
+/* piekarnia: oak and honey. Fits bakery, cafe, craft food, small shops.
+   https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif&family=Albert+Sans:wght@400..700&display=swap */
+[data-kierunek="piekarnia"] {
+  --bg: #f6efe3; --paper: #fffaf0; --ink: #2b2118; --ink-2: #5a4a3b; --line: #e3d6c0; --brand: #8a5a2b; --accent: #d99a2b; --on-accent: #2b2118; --dark: #3a2a1c; --on-dark: #f6efe3;
+  --font-display: "Hedvig Letters Serif", ui-serif, Georgia, serif; --font-body: "Albert Sans", system-ui, sans-serif; --font-mono: ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --display-weight: 400; --display-tracking: -.01em; --r: 14px; --r-lg: 20px; --shadow: 0 12px 34px rgba(58, 42, 28, .14);
+}
+/* spokoj: linen, olive and clay, soft shapes. Fits therapy, wellness, yoga, care, slow services.
+   https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Work+Sans:wght@400..700&display=swap */
+[data-kierunek="spokoj"] {
+  --bg: #f3efe8; --paper: #fbf9f4; --ink: #2a2e25; --ink-2: #565b4d; --line: #ded8cb; --brand: #5c6b3f; --accent: #c4764a; --on-accent: #1f1a15; --dark: #2f3a24; --on-dark: #f3efe8;
+  --font-display: "Literata", ui-serif, Georgia, serif; --font-body: "Work Sans", system-ui, sans-serif; --font-mono: ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --display-weight: 500; --display-tracking: -.015em; --r: 22px; --r-lg: 32px; --shadow: 0 16px 40px -18px rgba(47, 58, 36, .35);
+}
+/* sklep: paper and beet, square corners. Fits shops, publishers, galleries, product catalogues.
+   https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400..700&display=swap */
+[data-kierunek="sklep"] {
+  --bg: #f7f4ee; --paper: #ffffff; --ink: #1c1a1b; --ink-2: #55504f; --line: #e2dcd2; --brand: #7a1f3d; --accent: #8c2a4b; --on-accent: #ffffff; --dark: #1c1a1b; --on-dark: #f7f4ee;
+  --font-display: "Newsreader", ui-serif, Georgia, serif; --font-body: "Public Sans", system-ui, sans-serif; --font-mono: ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --display-weight: 500; --display-tracking: -.02em; --r: 3px; --r-lg: 4px; --shadow: 0 1px 2px rgba(28, 26, 27, .08), 0 10px 24px -14px rgba(28, 26, 27, .25);
+}
+/* studio: ink and rust, big display serif at weight 400. Fits architects, photographers, agencies, law.
+   https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap */
+[data-kierunek="studio"] {
+  --bg: #f1ede6; --paper: #faf8f4; --ink: #14120f; --ink-2: #4d4842; --line: #d9d3c8; --brand: #b4471f; --accent: #b4471f; --on-accent: #ffffff; --dark: #14120f; --on-dark: #f1ede6;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif; --font-body: "Hanken Grotesk", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display-weight: 400; --display-tracking: -.02em; --r: 6px; --r-lg: 10px; --shadow: 0 1px 2px rgba(20, 18, 15, .08), 0 14px 30px -18px rgba(20, 18, 15, .3);
+}
+/* warsztat: steel and orange, mono captions. Fits car, workshop, tools, configurators, technical shops.
+   https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap */
+[data-kierunek="warsztat"] {
+  --bg: #f2f0eb; --paper: #fbfaf7; --ink: #121417; --ink-2: #4a4f55; --line: #d8d5cd; --brand: #c4401a; --accent: #c4401a; --on-accent: #ffffff; --dark: #121417; --on-dark: #f2f0eb;
+  --font-display: "Archivo", system-ui, sans-serif; --font-body: "Archivo", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display-weight: 750; --display-tracking: -.025em; --r: 14px; --r-lg: 14px; --shadow: 0 1px 2px rgba(18, 20, 23, .06), 0 8px 28px -12px rgba(18, 20, 23, .18);
+}
+/* przemysl: slate and teal with a signal accent, condensed headings. Fits industry, logistics, storage, B2B quotes.
+   https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500..700&family=Barlow:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap */
+[data-kierunek="przemysl"] {
+  --bg: #eef1f2; --paper: #ffffff; --ink: #14202a; --ink-2: #44525e; --line: #d2d9dd; --brand: #0f6b73; --accent: #f2b01e; --on-accent: #14202a; --dark: #14202a; --on-dark: #eef1f2;
+  --font-display: "Barlow Condensed", system-ui, sans-serif; --font-body: "Barlow", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display-weight: 600; --display-tracking: .005em; --r: 4px; --r-lg: 6px; --shadow: 0 1px 2px rgba(20, 32, 42, .08), 0 10px 26px -14px rgba(20, 32, 42, .3);
+}
